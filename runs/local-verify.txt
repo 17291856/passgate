@@ -1,0 +1,36 @@
+== verify local: contract CCHIMKN2SD2MBSE7VF7BB2Z6EPGJJ7FK3PTAXEFPJ24Y3PTWSIY6AF2D
+   CCHIMKN2SD2MBSE7VF7BB2Z6EPGJJ7FK3PTAXEFPJ24Y3PTWSIY6AF2D
+  [ok] deployed wasm == dist/passgate.wasm (00585ab3a911bb6e..)
+-- bounty #0 fifo: status Paid
+  [ok] spec hash matches SPEC.md
+  [ok] tb_commit matches hidden_tb.v
+  [ok] hidden testbench revealed on-chain
+  [ok] paid for solutions/fixed.v
+  [ok] paid to the recorded solver
+  [ok] fixed.v passes hidden testbench here
+  [ok] buggy.v fails hidden testbench here
+  [ok] buggy.v: 3/3 recorded FAIL attestations (ed25519) verify on-chain keys
+  [ok] fixed.v: 3/3 recorded PASS attestations (ed25519) verify on-chain keys
+-- bounty #1 crc8: status Paid
+  [ok] spec hash matches SPEC.md
+  [ok] tb_commit matches hidden_tb.v
+  [ok] hidden testbench revealed on-chain
+  [ok] paid for solutions/fixed.v
+  [ok] paid to the recorded solver
+  [ok] fixed.v passes hidden testbench here
+  [ok] buggy.v fails hidden testbench here
+  [ok] buggy.v: 3/3 recorded FAIL attestations (ed25519) verify on-chain keys
+  [ok] fixed.v: 3/3 recorded PASS attestations (ed25519) verify on-chain keys
+-- bounty #2 uart_rx: status Paid
+  [ok] spec hash matches SPEC.md
+  [ok] tb_commit matches hidden_tb.v
+  [ok] hidden testbench revealed on-chain
+  [ok] paid for solutions/fixed.v
+  [ok] paid to the recorded solver
+  [ok] fixed.v passes hidden testbench here
+  [ok] buggy.v fails hidden testbench here
+  [ok] hybrid: 3 ML-DSA-44 keys stored on-chain
+  [ok] buggy.v: 3/3 recorded FAIL attestations (ed25519 + ML-DSA-44) verify on-chain keys
+  [ok] fixed.v: 3/3 recorded PASS attestations (ed25519 + ML-DSA-44) verify on-chain keys
+  [ok] bounty #3 refunded after its deadline
+== RESULT: all checks passed

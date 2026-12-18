@@ -1,0 +1,12 @@
+# Does the randomized invariant test catch real bugs? (2026-12-15, cloud container)
+# Each line: a one-line change made by hand to contracts/passgate/src/lib.rs, then
+# `cargo test invariants`, then the change was reverted. The unchanged contract passes.
+
+unchanged contract                                      -> ok (48 runs x 60 steps; 43 payouts, 66 refunds)
+claim: `count < threshold` -> `count + 1 < threshold`   -> FAILED (paid with one signature too few)
+refund: `now <= deadline` -> `now < deadline`           -> FAILED (refund allowed at the deadline second)
+claim: `now > deadline` -> `now >= deadline`            -> FAILED (claim refused at the deadline second)
+claim/refund: `status != Open` -> `status == Refunded`  -> FAILED (second payout allowed)
+
+Note: before the test started jumping the clock to exact deadlines, the refund
+mutant was not caught; that gap is why `tick` now lands on deadline edges.

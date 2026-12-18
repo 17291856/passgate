@@ -1,0 +1,5 @@
+# scripts/setup_wsl.sh in a clean ubuntu:24.04 container (2026-12-14T16:30Z); base mode only, --dev not run here
+python ready: Python 3.12.3, Icarus Verilog version 12.0 (stable) ()
+done. next: make demo-testnet   (or: scripts/testnet_demo.sh --network testnet)
+......................................s                                  [100%]
+38 passed, 1 skipped in 3.79s

@@ -1,0 +1,29 @@
+{
+  "network": "testnet",
+  "contract_id": "CDQPQXU2TWSNCUSSX2WSIZL3D4M3OM4CS7F2OV6TTQ7F4NAZTPIJ5XVW",
+  "contract_link": "https://stellar.expert/explorer/testnet/contract/CDQPQXU2TWSNCUSSX2WSIZL3D4M3OM4CS7F2OV6TTQ7F4NAZTPIJ5XVW",
+  "transactions": {
+    "post": {
+      "hash": "a0b95397ed26779d2de7d6addbafbbb6700782f1f67667ae205ff1f68657f96e",
+      "link": "https://stellar.expert/explorer/testnet/tx/a0b95397ed26779d2de7d6addbafbbb6700782f1f67667ae205ff1f68657f96e"
+    },
+    "paid": {
+      "hash": "1a9133673a0106409a2325875dd7c200ec10c237d96ee6632120da01a1ebf40a",
+      "link": "https://stellar.expert/explorer/testnet/tx/1a9133673a0106409a2325875dd7c200ec10c237d96ee6632120da01a1ebf40a"
+    },
+    "paid_hybrid": {
+      "hash": "e05fa72277b2ff5c4732249a3883ecef6fcca03c0d7b4037e2ecedbd99375d72",
+      "link": "https://stellar.expert/explorer/testnet/tx/e05fa72277b2ff5c4732249a3883ecef6fcca03c0d7b4037e2ecedbd99375d72"
+    },
+    "reveal": {
+      "hash": "7384de797acb91eb2610bd7575850e961722b3b10f94859d12508390daf7be67",
+      "link": "https://stellar.expert/explorer/testnet/tx/7384de797acb91eb2610bd7575850e961722b3b10f94859d12508390daf7be67"
+    },
+    "refund": {
+      "hash": "81658e218a11e7341a67c3fe9921955bd090baa23093979715d9547a6118c1b8",
+      "link": "https://stellar.expert/explorer/testnet/tx/81658e218a11e7341a67c3fe9921955bd090baa23093979715d9547a6118c1b8"
+    }
+  },
+  "tests": "47 passed, 1 skipped",
+  "verify": "all checks passed"
+}

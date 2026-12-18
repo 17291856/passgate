@@ -1,0 +1,32 @@
+# scripts/cli_walkthrough.sh --network local  (2026-12-15T18:18Z, local stellar/quickstart chain, stellar-cli 30.0.1)
+
+
+## 1. identities (funder and solver funded by friendbot; attestors need no XLM)
+funder GAXHJANEWZH7C4JJZQCPV2SGKNTQNSVVZZ2KK73LPJVP7OUAEHUX4RLX
+solver GCQ2THGI6JJNINOVFK6CISRMMAB3NTXWBTBP44XFLRW7URA2PUWUF2YR
+
+## 2. deploy the committed wasm (or reuse an existing PassGate contract ID)
+contract CCXHOJNCAIMSNT5HO5XXYQR72VRSZXQX45QMIV5ANX6QJV2ISUVPM5EJ
+XLM SAC  CDMLFMKMMD7MWZP3FKUBZPVHTUEDLSX4BYGYKH4GCESXYHS3IHQ4EIG4
+
+## 3. each attestor gives the funder its ed25519 public key
+att0 d8877e675078cad321353a34ca86240ccfc8c9790cc2b52acd66c23b7c87a05f
+att1 351c317099042caea4856ca899765c5ee93678035a17d4276238640a0e677e63
+
+## 4. funder posts a 10 XLM bounty, 2-of-2 attestors, 7-day deadline
+bounty id 0
+
+## 5. each attestor runs the hidden testbench on the solver's RTL and signs
+att0 verdict PASS - testbench reported PASS
+att1 verdict PASS - testbench reported PASS
+
+## 6. anyone submits the claim; the contract checks both signatures and pays
+claim sent
+
+## 7. funder reveals the hidden testbench; the contract checks it against tb_commit
+testbench revealed
+
+## 8. read the bounty back (simulation only, nothing is sent)
+status Paid | solver GCQ2THGI6JJNINOVFK6CISRMMAB3NTXWBTBP44XFLRW7URA2PUWUF2YR | tb_revealed True
+
+done: contract CCXHOJNCAIMSNT5HO5XXYQR72VRSZXQX45QMIV5ANX6QJV2ISUVPM5EJ bounty 0 on local

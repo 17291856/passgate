@@ -1,0 +1,23 @@
+{
+  "fifo": {
+    "title": "sync_fifo: full flag asserts one entry early",
+    "spec": "examples/fifo/SPEC.md",
+    "public_tb": "examples/fifo/public_tb.v",
+    "hidden_tb": "examples/fifo/hidden_tb.v",
+    "solutions": {"buggy": "examples/fifo/solutions/buggy.v", "fixed": "examples/fifo/solutions/fixed.v"}
+  },
+  "crc8": {
+    "title": "crc8: CRC-8/SMBUS engine disagrees with reference",
+    "spec": "examples/crc8/SPEC.md",
+    "public_tb": "examples/crc8/public_tb.v",
+    "hidden_tb": "examples/crc8/hidden_tb.v",
+    "solutions": {"buggy": "examples/crc8/solutions/buggy.v", "fixed": "examples/crc8/solutions/fixed.v"}
+  },
+  "uart_rx": {
+    "title": "uart_rx: bytes with the top bit set come out wrong",
+    "spec": "examples/uart_rx/SPEC.md",
+    "public_tb": "examples/uart_rx/public_tb.v",
+    "hidden_tb": "examples/uart_rx/hidden_tb.v",
+    "solutions": {"buggy": "examples/uart_rx/solutions/buggy.v", "fixed": "examples/uart_rx/solutions/fixed.v"}
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "network": "local",
+  "contract_id": "CCHIMKN2SD2MBSE7VF7BB2Z6EPGJJ7FK3PTAXEFPJ24Y3PTWSIY6AF2D",
+  "wasm_sha256": "00585ab3a911bb6ea631839a332008b411102dfc50086a2637ec543248a0bcf0",
+  "token": "CDMLFMKMMD7MWZP3FKUBZPVHTUEDLSX4BYGYKH4GCESXYHS3IHQ4EIG4",
+  "reader": "GBWO74WY7FC4ZO3D7SC3HRXYLTXZ3K4KZF7JFNHVSFIMQ63CV3OVY6LF",
+  "solver": "GDC2V2LMUSWUNCRPAWH5U3XD3NTKNKAXYHOATISBEXZYTWAP7J7FGTMC",
+  "attestors": [
+    "207f4ad42def06fba0846f0dbc5d4d5c9ddd6f989c914f68c3535479390f8347",
+    "343dc6d1966f53119b64249bfe6b5948eb8e2f06695b649b253f3774a0896900",
+    "6fbbe6029b4eb3f527679e14db09adce55dd6ff8027be3971e97a2662c69a2e7"
+  ],
+  "threshold": 2,
+  "hybrid_bounties": [
+    "uart_rx"
+  ],
+  "bounties": {
+    "fifo": 0,
+    "crc8": 1,
+    "uart_rx": 2
+  },
+  "refund_bounty": 3,
+  "run_file": "runs/local-demo.json"
+}

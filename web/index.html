@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https: http://localhost:* http://127.0.0.1:*; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>PassGate bounty viewer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>PassGate bounty viewer</h1>
+  <p class="lede">Hardware design bounties that pay out only when a hidden testbench passes. This page reads the contract's
+  state straight from a Stellar RPC server. It holds no keys and sends only read requests
+  (<code>getLedgerEntries</code>), so it cannot change anything on chain.</p>
+</header>
+
+<form id="source" autocomplete="off">
+  <label>Network
+    <select id="network">
+      <option value="testnet">Stellar testnet</option>
+      <option value="local">Local quickstart chain</option>
+      <option value="custom">Other RPC</option>
+    </select>
+  </label>
+  <label>RPC URL <input id="rpc" type="url" required spellcheck="false"></label>
+  <label class="wide">Contract ID <input id="contract" required spellcheck="false" placeholder="C..."></label>
+  <button id="go" type="submit">Read bounties</button>
+</form>
+
+<p id="message" role="status"></p>
+
+<section id="summary" hidden>
+  <dl>
+    <dt>Contract</dt><dd><span id="s-contract" class="mono"></span> <a id="s-contract-link" target="_blank" rel="noopener noreferrer" hidden>explorer</a></dd>
+    <dt>Code hash</dt><dd><span id="s-wasm" class="mono"></span> <span id="s-wasm-check" class="badge"></span></dd>
+    <dt>Bounties posted</dt><dd id="s-count"></dd>
+    <dt>Read at ledger</dt><dd id="s-ledger"></dd>
+  </dl>
+</section>
+
+<section id="list" hidden>
+  <table>
+    <thead>
+      <tr><th>#</th><th>Status</th><th>Amount</th><th>Attestors</th><th>Signatures</th><th>Deadline (UTC)</th><th>Testbench</th></tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="hint">Select a row for its hashes, keys and addresses.</p>
+</section>
+
+<footer>
+  <p>What the fields mean: <code>spec hash</code> and <code>testbench commitment</code> are SHA-256 of the public task and of the
+  hidden testbench, fixed when the bounty was posted. <code>RTL hash</code> is the SHA-256 of the design that was paid. Once the
+  testbench is revealed, anyone with the RTL can re-run it and check the attestors (see <code>make verify</code>).</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

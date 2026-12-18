@@ -1,0 +1,61 @@
+== PassGate demo on testnet (https://soroban-testnet.stellar.org) ==
+funder   GCJFQ3JPTMVOBIOG3MZS437LN3OGLLIIRGJKI5PTSTSOYHVFPXDGBVOO
+solver   GBSBERUNWIQYWF6JL2ZXDTJBWK3TURXCT3WYOE6PKI7BF43UPMH4LLJU
+attestor[0] ed25519 a15adff043f50d6b73f7cf6b05629591235f4310f03e3b45253a99a9fdc0eecf  ML-DSA-44 key sha256 f5ab7be815ff52a6..
+attestor[1] ed25519 6aab5fa8d08fc91f5dcf70e5d8af33ea20520a37a41c341196acd80130274088  ML-DSA-44 key sha256 5b22722f89d0adde..
+attestor[2] ed25519 bac70b51080fd1e3695a0aa7ffc2613963733347a6a58e3ac58fcda0b104252e  ML-DSA-44 key sha256 248ade75d6ccff3a..
+
+-- fund accounts with friendbot
+-- upload committed wasm and deploy
+wasm sha256 00585ab3a911bb6ea631839a332008b411102dfc50086a2637ec543248a0bcf0
+contract    CDQPQXU2TWSNCUSSX2WSIZL3D4M3OM4CS7F2OV6TTQ7F4NAZTPIJ5XVW
+            https://stellar.expert/explorer/testnet/contract/CDQPQXU2TWSNCUSSX2WSIZL3D4M3OM4CS7F2OV6TTQ7F4NAZTPIJ5XVW
+XLM token   CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC
+
+-- posted bounty #0 'fifo': 50 XLM locked
+   tb_commit bf25165a44545e02aaab5fa7e0a6e2f093067e01c741c467782a4085a454fb4f  tx https://stellar.expert/explorer/testnet/tx/a0b95397ed26779d2de7d6addbafbbb6700782f1f67667ae205ff1f68657f96e
+
+-- posted bounty #1 'crc8': 50 XLM locked
+   tb_commit e55021aff34f2adf95d0afc1c7ad6823854a85ee244e3b7cd25980133afafe6e  tx https://stellar.expert/explorer/testnet/tx/389a7895c1c1540e10bf2b3beff92304a9f68a7fca40aab9685a92b8aaeec4fb
+
+-- posted bounty #2 'uart_rx' (hybrid: ed25519 + ML-DSA-44): 50 XLM locked
+   tb_commit 23cd64faef361f812712117f20b61b7f00d75a75d1ace4d62309f410070f682a  tx https://stellar.expert/explorer/testnet/tx/a23a96217e9b3dea4c1fe3d3e1552d9bc8daf2ccf7db5a297408ce1d3d04044a
+
+-- attestation message: contract and attestor agree byte for byte (168 bytes)
+
+== bounty #0 fifo
+   buggy.v  rtl 6216a7e65e70896e..  attestors: ['FAIL', 'FAIL', 'FAIL']
+   claim with buggy.v rejected (attestors signed FAIL, contract checks a PASS message): HostError: Error(Crypto, InvalidInput) = signature does not verify
+   fixed.v  rtl 2a98b7005f7f05f9..  attestors: ['PASS', 'PASS', 'PASS']
+   claim with only 1 of 2 PASS signatures rejected: HostError: Error(Contract, #10) = ThresholdNotMet
+   claim with fixed.v PAID: 50 XLM to solver (balance +49.8793 after its own tx fee)
+   tx https://stellar.expert/explorer/testnet/tx/1a9133673a0106409a2325875dd7c200ec10c237d96ee6632120da01a1ebf40a
+   status Paid; hidden testbench revealed, tx https://stellar.expert/explorer/testnet/tx/7384de797acb91eb2610bd7575850e961722b3b10f94859d12508390daf7be67
+
+== bounty #1 crc8
+   buggy.v  rtl 2a77dcf4510419fa..  attestors: ['FAIL', 'FAIL', 'FAIL']
+   claim with buggy.v rejected (attestors signed FAIL, contract checks a PASS message): HostError: Error(Crypto, InvalidInput) = signature does not verify
+   fixed.v  rtl 4ba9385d8e543f58..  attestors: ['PASS', 'PASS', 'PASS']
+   claim with only 1 of 2 PASS signatures rejected: HostError: Error(Contract, #10) = ThresholdNotMet
+   claim with fixed.v PAID: 50 XLM to solver (balance +49.8793 after its own tx fee)
+   tx https://stellar.expert/explorer/testnet/tx/1ab13cd8624f71d85cf22d86cf48557e0049269ebeda618b1d8c954b78b672e3
+   status Paid; hidden testbench revealed, tx https://stellar.expert/explorer/testnet/tx/d8ab0602d771d98af7d5dca2b74054488586e6928e4fca628db978f7853f64b3
+
+== bounty #2 uart_rx (hybrid)
+   buggy.v  rtl a81b01fd96a18249..  attestors: ['FAIL', 'FAIL', 'FAIL']
+   claim with buggy.v rejected (attestors signed FAIL, contract checks a PASS message): HostError: Error(Crypto, InvalidInput) = signature does not verify
+   fixed.v  rtl b80039501cb0bcf7..  attestors: ['PASS', 'PASS', 'PASS']
+   claim with only 1 of 2 PASS signatures rejected: HostError: Error(Contract, #10) = ThresholdNotMet
+   claim with only ed25519 signatures (no ML-DSA-44) rejected: HostError: Error(Contract, #16) = MissingPqSignature
+   claim with one ML-DSA-44 signature altered by one bit rejected: HostError: Error(Crypto, InvalidInput) = signature does not verify
+   claim with fixed.v PAID: 50 XLM to solver (balance +49.8780 after its own tx fee)
+   tx https://stellar.expert/explorer/testnet/tx/e05fa72277b2ff5c4732249a3883ecef6fcca03c0d7b4037e2ecedbd99375d72
+   status Paid; hidden testbench revealed, tx https://stellar.expert/explorer/testnet/tx/38c0c17b7889100019c000da374c28e54c327c16a9c91c405e235d14b8bb9fa0
+
+== refund path
+   posted bounty #3: 5 XLM, deadline in 20s
+   refund before deadline rejected: HostError: Error(Contract, #4) = DeadlineNotReached
+   refund after deadline (sent by solver account): funder +5.0 XLM
+   tx https://stellar.expert/explorer/testnet/tx/81658e218a11e7341a67c3fe9921955bd090baa23093979715d9547a6118c1b8
+
+== final status: {'fifo': 'Paid', 'crc8': 'Paid', 'uart_rx': 'Paid', 'refund-demo': 'Refunded'}

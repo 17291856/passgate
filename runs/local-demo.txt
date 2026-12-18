@@ -1,0 +1,61 @@
+== PassGate demo on local (http://localhost:8000/rpc) ==
+funder   GBWO74WY7FC4ZO3D7SC3HRXYLTXZ3K4KZF7JFNHVSFIMQ63CV3OVY6LF
+solver   GDC2V2LMUSWUNCRPAWH5U3XD3NTKNKAXYHOATISBEXZYTWAP7J7FGTMC
+attestor[0] ed25519 207f4ad42def06fba0846f0dbc5d4d5c9ddd6f989c914f68c3535479390f8347  ML-DSA-44 key sha256 a68b5e57277189e3..
+attestor[1] ed25519 343dc6d1966f53119b64249bfe6b5948eb8e2f06695b649b253f3774a0896900  ML-DSA-44 key sha256 b5316dd2b117087d..
+attestor[2] ed25519 6fbbe6029b4eb3f527679e14db09adce55dd6ff8027be3971e97a2662c69a2e7  ML-DSA-44 key sha256 7ef17733cb248b33..
+
+-- fund accounts with friendbot
+-- upload committed wasm and deploy
+wasm sha256 00585ab3a911bb6ea631839a332008b411102dfc50086a2637ec543248a0bcf0
+contract    CCHIMKN2SD2MBSE7VF7BB2Z6EPGJJ7FK3PTAXEFPJ24Y3PTWSIY6AF2D
+            CCHIMKN2SD2MBSE7VF7BB2Z6EPGJJ7FK3PTAXEFPJ24Y3PTWSIY6AF2D
+XLM token   CDMLFMKMMD7MWZP3FKUBZPVHTUEDLSX4BYGYKH4GCESXYHS3IHQ4EIG4
+
+-- posted bounty #0 'fifo': 50 XLM locked
+   tb_commit bf25165a44545e02aaab5fa7e0a6e2f093067e01c741c467782a4085a454fb4f  tx 8d6f66622b43866463febd0d5bc502c6d19296f67bcad61b309205bdfe57151f
+
+-- posted bounty #1 'crc8': 50 XLM locked
+   tb_commit e55021aff34f2adf95d0afc1c7ad6823854a85ee244e3b7cd25980133afafe6e  tx 9705927f74f49690476624ab9daeaa09d9740f18066bbfa22777a7124bdab1c8
+
+-- posted bounty #2 'uart_rx' (hybrid: ed25519 + ML-DSA-44): 50 XLM locked
+   tb_commit 23cd64faef361f812712117f20b61b7f00d75a75d1ace4d62309f410070f682a  tx 84d21d5de3caecb9e80df695c82eb11d4de082cfcb5556834c3d9a93dc153776
+
+-- attestation message: contract and attestor agree byte for byte (168 bytes)
+
+== bounty #0 fifo
+   buggy.v  rtl 6216a7e65e70896e..  attestors: ['FAIL', 'FAIL', 'FAIL']
+   claim with buggy.v rejected (attestors signed FAIL, contract checks a PASS message): HostError: Error(Crypto, InvalidInput) = signature does not verify
+   fixed.v  rtl 2a98b7005f7f05f9..  attestors: ['PASS', 'PASS', 'PASS']
+   claim with only 1 of 2 PASS signatures rejected: HostError: Error(Contract, #10) = ThresholdNotMet
+   claim with fixed.v PAID: 50 XLM to solver (balance +49.9800 after its own tx fee)
+   tx f30368bb4d9913af2545a84f41b98d7a16aa80bd509619c2ebef7b22cc2e4060
+   status Paid; hidden testbench revealed, tx 3b52278fb58245aa40e968aa4b86808f682883b75ac673a9fbf1abe2d3ccd61f
+
+== bounty #1 crc8
+   buggy.v  rtl 2a77dcf4510419fa..  attestors: ['FAIL', 'FAIL', 'FAIL']
+   claim with buggy.v rejected (attestors signed FAIL, contract checks a PASS message): HostError: Error(Crypto, InvalidInput) = signature does not verify
+   fixed.v  rtl 4ba9385d8e543f58..  attestors: ['PASS', 'PASS', 'PASS']
+   claim with only 1 of 2 PASS signatures rejected: HostError: Error(Contract, #10) = ThresholdNotMet
+   claim with fixed.v PAID: 50 XLM to solver (balance +49.9800 after its own tx fee)
+   tx fe0663d3f7dfb95ec5af164c24493373bab01bf4c5cf8f694c215160ce48b5a9
+   status Paid; hidden testbench revealed, tx 80ea096c81781a65425c22dc538e961ebf09029a316775897812b72c8dbb45e0
+
+== bounty #2 uart_rx (hybrid)
+   buggy.v  rtl a81b01fd96a18249..  attestors: ['FAIL', 'FAIL', 'FAIL']
+   claim with buggy.v rejected (attestors signed FAIL, contract checks a PASS message): HostError: Error(Crypto, InvalidInput) = signature does not verify
+   fixed.v  rtl b80039501cb0bcf7..  attestors: ['PASS', 'PASS', 'PASS']
+   claim with only 1 of 2 PASS signatures rejected: HostError: Error(Contract, #10) = ThresholdNotMet
+   claim with only ed25519 signatures (no ML-DSA-44) rejected: HostError: Error(Contract, #16) = MissingPqSignature
+   claim with one ML-DSA-44 signature altered by one bit rejected: HostError: Error(Crypto, InvalidInput) = signature does not verify
+   claim with fixed.v PAID: 50 XLM to solver (balance +49.9787 after its own tx fee)
+   tx fc776bd01f3cc96ede99fabd721778c4bf6edb60d3ee4af089288075bd6e4388
+   status Paid; hidden testbench revealed, tx 409bbc396b03fff91a0f8754f8e73bb4c2632bea3d9a06060dcb71c87f139ce0
+
+== refund path
+   posted bounty #3: 5 XLM, deadline in 20s
+   refund before deadline rejected: HostError: Error(Contract, #4) = DeadlineNotReached
+   refund after deadline (sent by solver account): funder +5.0 XLM
+   tx 9ddec913e7bbb8d2205df123b43440217d453d764b31da3a1def3513022485d9
+
+== final status: {'fifo': 'Paid', 'crc8': 'Paid', 'uart_rx': 'Paid', 'refund-demo': 'Refunded'}

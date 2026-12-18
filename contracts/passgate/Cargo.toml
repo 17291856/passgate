@@ -1,0 +1,20 @@
+[package]
+name = "passgate"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Test-gated bounty escrow: pays out only when attestors sign that a hidden testbench passed."
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }
+ed25519-dalek = { version = "2.2.0", features = ["rand_core"] }
+rand = "0.8"
+ml-dsa = "0.1.3"

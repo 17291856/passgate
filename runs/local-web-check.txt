@@ -1,0 +1,8 @@
+== web reader vs CLI on local: contract CCHIMKN2SD2MBSE7VF7BB2Z6EPGJJ7FK3PTAXEFPJ24Y3PTWSIY6AF2D
+  [ok] page shows the code hash of dist/passgate.wasm
+  [ok] bounty count 4 == bounty_count() 4
+  [ok] bounty #0 (Paid): all 14 fields agree
+  [ok] bounty #1 (Paid): all 14 fields agree
+  [ok] bounty #2 (Paid): all 14 fields agree
+  [ok] bounty #3 (Refunded): all 14 fields agree
+== RESULT: all checks passed
