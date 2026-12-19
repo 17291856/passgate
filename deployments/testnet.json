@@ -2,6 +2,26 @@
   "network": "testnet",
   "contract_id": "CDQPQXU2TWSNCUSSX2WSIZL3D4M3OM4CS7F2OV6TTQ7F4NAZTPIJ5XVW",
   "contract_link": "https://stellar.expert/explorer/testnet/contract/CDQPQXU2TWSNCUSSX2WSIZL3D4M3OM4CS7F2OV6TTQ7F4NAZTPIJ5XVW",
+  "wasm_sha256": "00585ab3a911bb6ea631839a332008b411102dfc50086a2637ec543248a0bcf0",
+  "token": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+  "reader": "GCJFQ3JPTMVOBIOG3MZS437LN3OGLLIIRGJKI5PTSTSOYHVFPXDGBVOO",
+  "solver": "GBSBERUNWIQYWF6JL2ZXDTJBWK3TURXCT3WYOE6PKI7BF43UPMH4LLJU",
+  "attestors": [
+    "a15adff043f50d6b73f7cf6b05629591235f4310f03e3b45253a99a9fdc0eecf",
+    "6aab5fa8d08fc91f5dcf70e5d8af33ea20520a37a41c341196acd80130274088",
+    "bac70b51080fd1e3695a0aa7ffc2613963733347a6a58e3ac58fcda0b104252e"
+  ],
+  "threshold": 2,
+  "hybrid_bounties": [
+    "uart_rx"
+  ],
+  "bounties": {
+    "fifo": 0,
+    "crc8": 1,
+    "uart_rx": 2
+  },
+  "refund_bounty": 3,
+  "run_file": "runs/testnet-demo.json",
   "transactions": {
     "post": {
       "hash": "a0b95397ed26779d2de7d6addbafbbb6700782f1f67667ae205ff1f68657f96e",
